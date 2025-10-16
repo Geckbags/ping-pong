@@ -27,6 +27,10 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            # Check for SPACE key press only when the game is over
+            if engine.winner and event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_SPACE:
+                    engine.reset_game()
 
         engine.handle_input()
         engine.update()
